@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe08 | The Pinnacle of Living</title>
+    
+    <!-- Fonts: Cinzel for headings (Royal feel), Montserrat for body -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            black: '#0a0a0a', 
+                            charcoal: '#121212',
+                            gold: '#D4AF37', 
+                            paleGold: '#F3E5AB',
+                            bronze: '#CD7F32'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Cinzel', 'serif'],
+                    },
+                    backgroundImage: {
+                        'luxury-gradient': 'linear-gradient(to right, #D4AF37, #F3E5AB, #D4AF37)',
+                        'dark-overlay': 'linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.8))',
+                    },
+                    animation: {
+                        'slow-zoom': 'zoom 20s infinite alternate',
+                        'shimmer': 'shimmer 3s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        zoom: {
+                            '0%': { transform: 'scale(1)' },
+                            '100%': { transform: 'scale(1.15)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '200% center' },
+                            '100%': { backgroundPosition: '-200% center' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* --- LUXURY STYLES --- */
+        body { background-color: #050505; color: #f4f4f4; overflow-x: hidden; }
+        
+        /* Shimmering Text Effect */
+        .text-shimmer {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 200% auto;
+            animation: shimmer 5s linear infinite;
+        }
+
+        /* Glassmorphism */
+        .glass-panel {
+            background: rgba(20, 20, 20, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 10px; }
+
+        /* Loader */
+        #preloader {
+            position: fixed; inset: 0; z-index: 9999;
+            background: #000; display: flex; justify-content: center; align-items: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        .loader-line {
+            width: 2px; height: 0; margin: 0 4px; background: #D4AF37;
+            animation: grow 1.5s ease-in-out infinite;
+        }
+        .loader-line:nth-child(2) { animation-delay: 0.2s; }
+        .loader-line:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes grow { 0%, 100% { height: 0; } 50% { height: 60px; } }
+
+        /* Card Hover Effects */
+        .property-card:hover .card-img { transform: scale(1.1); }
+        .property-card:hover .card-overlay { opacity: 1; }
+        
+        /* Reveal Animation */
+        .reveal { opacity: 0; transform: translateY(50px); transition: all 1s cubic-bezier(0.165, 0.84, 0.44, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <!-- 0. PRELOADER -->
+    <div id="preloader">
+        <div class="flex items-center gap-4">
+            <div class="loader-line"></div>
+            <h1 class="font-serif text-3xl tracking-[0.5em] text-white">LUXE08</h1>
+            <div class="loader-line"></div>
+        </div>
+    </div>
+
+    <!-- 1. NAVIGATION -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 py-6 border-b border-transparent">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <div class="text-2xl font-serif font-bold tracking-widest text-white cursor-pointer hover:text-brand-gold transition-colors" onclick="window.scrollTo(0,0)">
+                LUXE<span class="text-brand-gold">08</span>
+            </div>
+
+            <div class="hidden md:flex items-center gap-12">
+                <a href="#collection" class="text-xs font-bold uppercase tracking-[0.2em] text-white/80 hover:text-brand-gold hover:scale-105 transition-all">The Collection</a>
+                <a href="#about" class="text-xs font-bold uppercase tracking-[0.2em] text-white/80 hover:text-brand-gold hover:scale-105 transition-all">Heritage</a>
+                <a href="#contact" class="px-8 py-3 border border-brand-gold text-brand-gold text-xs font-bold uppercase tracking-[0.2em] hover:bg-brand-gold hover:text-black transition-all">
+                    Private Viewings
+                </a>
+            </div>
+
+            <!-- Mobile Menu Icon -->
+            <button id="mobile-btn" class="md:hidden text-white hover:text-brand-gold">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+        </div>
+        
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-black/95 backdrop-blur-xl border-t border-white/10 p-8 flex flex-col gap-6">
+            <a href="#collection" class="text-xl font-serif text-white">The Collection</a>
+            <a href="#about" class="text-xl font-serif text-white">Heritage</a>
+            <a href="#contact" class="text-xl font-serif text-brand-gold">Contact</a>
+        </div>
+    </nav>
+
+    <!-- 2. HERO SECTION -->
+    <header class="relative h-screen overflow-hidden flex items-center justify-center">
+        <!-- Dynamic Background -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=2200&auto=format&fit=crop" 
+                 class="w-full h-full object-cover animate-slow-zoom opacity-60" alt="Luxury Estate">
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/40"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-6 mt-20">
+            <p class="text-brand-gold text-xs md:text-sm font-bold tracking-[0.4em] uppercase mb-6 animate-float">Nigeria's Most Exclusive Portfolio</p>
+            <h1 class="text-5xl md:text-7xl lg:text-9xl font-serif font-medium text-white mb-8 leading-none tracking-tight">
+                Beyond <br /> <span class="text-shimmer italic">Extraordinary.</span>
+            </h1>
+            <div class="h-1 w-24 bg-brand-gold mx-auto mb-10"></div>
+            <a href="#collection" class="inline-block px-10 py-4 bg-white text-black font-bold text-xs tracking-[0.25em] uppercase hover:bg-brand-gold transition-all duration-500">
+                Explore Assets
+            </a>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+            <span class="text-[10px] text-white/50 tracking-widest uppercase">Scroll</span>
+            <div class="w-[1px] h-12 bg-gradient-to-b from-brand-gold to-transparent"></div>
+        </div>
+    </header>
+
+    <!-- 3. STATISTICS STRIP -->
+    <section class="py-12 border-b border-white/10 bg-brand-charcoal relative z-20">
+        <div class="max-w-7xl mx-auto px-6 flex flex-wrap justify-between items-center gap-8 text-center md:text-left">
+            <div class="reveal">
+                <h3 class="text-3xl md:text-4xl font-serif text-white">₦5B+</h3>
+                <p class="text-[10px] text-brand-gold uppercase tracking-widest mt-1">Value Traded</p>
+            </div>
+            <div class="reveal delay-100">
+                <h3 class="text-3xl md:text-4xl font-serif text-white">120+</h3>
+                <p class="text-[10px] text-brand-gold uppercase tracking-widest mt-1">Private Sales</p>
+            </div>
+            <div class="reveal delay-200">
+                <h3 class="text-3xl md:text-4xl font-serif text-white">100%</h3>
+                <p class="text-[10px] text-brand-gold uppercase tracking-widest mt-1">Verified Titles</p>
+            </div>
+            <div class="hidden md:block w-32 h-[1px] bg-white/20"></div>
+            <p class="text-gray-400 text-sm max-w-xs leading-relaxed italic font-serif text-right reveal delay-300">
+                "Curating legacies for the elite, one title document at a time."
+            </p>
+        </div>
+    </section>
+
+    <!-- 4. COLLECTION GRID -->
+    <section id="collection" class="py-32 bg-black relative">
+        <!-- Glow effects -->
+        <div class="absolute top-1/4 left-0 w-96 h-96 bg-brand-gold/5 rounded-full blur-[100px]"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-20 reveal">
+                <div>
+                    <h2 class="text-4xl md:text-6xl font-serif text-white mb-2">The Collection</h2>
+                    <p class="text-gray-500 text-sm tracking-widest uppercase">Curated by Luxe08</p>
+                </div>
+                
+                <!-- Filters -->
+                <div class="flex gap-6 mt-8 md:mt-0">
+                    <button class="filter-btn text-brand-gold text-xs font-bold uppercase tracking-widest border-b border-brand-gold pb-1" data-filter="All">All</button>
+                    <button class="filter-btn text-gray-500 hover:text-white text-xs font-bold uppercase tracking-widest transition-colors pb-1" data-filter="House">Mansions</button>
+                    <button class="filter-btn text-gray-500 hover:text-white text-xs font-bold uppercase tracking-widest transition-colors pb-1" data-filter="Land">Land</button>
+                </div>
+            </div>
+
+            <!-- Grid Container -->
+            <div id="grid-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Javascript Injected -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. ABOUT / VIDEO PARALLAX -->
+    <section id="about" class="py-32 relative flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-fixed bg-center bg-cover opacity-40" style="background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2000&auto=format&fit=crop');"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-black via-transparent to-black"></div>
+        
+        <div class="relative z-10 max-w-4xl mx-auto px-6 text-center reveal">
+            <div class="w-16 h-16 border border-brand-gold rounded-full flex items-center justify-center mx-auto mb-8 animate-pulse">
+                <span class="font-serif text-brand-gold text-2xl italic">L</span>
+            </div>
+            <h2 class="text-3xl md:text-5xl font-serif text-white mb-8 leading-tight">
+                We don't just sell real estate.<br>
+                We broker <span class="text-brand-gold italic">power</span> and <span class="text-brand-gold italic">peace</span>.
+            </h2>
+            <p class="text-gray-300 text-lg font-light leading-relaxed mb-10">
+                In a chaotic market, Luxe08 is the calm. We utilize military-grade verification processes for land titles and leverage deep insider networks to find properties that never hit the public market.
+            </p>
+            <a href="#contact" class="text-white text-xs font-bold uppercase tracking-[0.3em] border-b border-white/30 pb-2 hover:text-brand-gold hover:border-brand-gold transition-all">
+                Start Your Acquisition
+            </a>
+        </div>
+    </section>
+
+    <!-- 6. CONTACT VIP FORM -->
+    <section id="contact" class="py-32 bg-brand-charcoal relative">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="glass-panel p-8 md:p-20 rounded-sm relative overflow-hidden reveal">
+                <!-- Decor -->
+                <div class="absolute -top-24 -right-24 w-64 h-64 bg-brand-gold/10 rounded-full blur-3xl"></div>
+
+                <div class="flex flex-col md:flex-row gap-16">
+                    <div class="md:w-1/3">
+                        <p class="text-brand-gold text-xs font-bold tracking-[0.3em] uppercase mb-4">Concierge</p>
+                        <h3 class="text-4xl font-serif text-white mb-6">Secure Your Viewing</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-8">
+                            Our agents operate by appointment only. Please submit your details to receive the full dossier and schedule a private tour.
+                        </p>
+                        <div class="flex items-center gap-4 text-white/80 mb-2">
+                            <span class="text-brand-gold">●</span> Ibadan, Nigeria
+                        </div>
+                        <div class="flex items-center gap-4 text-white/80">
+                            <span class="text-brand-gold">●</span> +234 805 996 2998
+                        </div>
+                    </div>
+
+                    <div class="md:w-2/3">
+                        <form id="vip-form" class="space-y-8">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <div class="group">
+                                    <input type="text" id="name" required class="w-full bg-transparent border-b border-white/20 py-3 text-white focus:outline-none focus:border-brand-gold transition-all" placeholder=" ">
+                                    <label class="block text-xs text-gray-500 uppercase tracking-widest mt-2 group-focus-within:text-brand-gold">Full Name</label>
+                                </div>
+                                <div class="group">
+                                    <input type="tel" id="phone" required class="w-full bg-transparent border-b border-white/20 py-3 text-white focus:outline-none focus:border-brand-gold transition-all" placeholder=" ">
+                                    <label class="block text-xs text-gray-500 uppercase tracking-widest mt-2 group-focus-within:text-brand-gold">Private Line</label>
+                                </div>
+                            </div>
+                            <div class="group">
+                                <input type="email" id="email" required class="w-full bg-transparent border-b border-white/20 py-3 text-white focus:outline-none focus:border-brand-gold transition-all" placeholder=" ">
+                                <label class="block text-xs text-gray-500 uppercase tracking-widest mt-2 group-focus-within:text-brand-gold">Email Address</label>
+                            </div>
+                            <div class="group">
+                                <textarea id="message" rows="2" class="w-full bg-transparent border-b border-white/20 py-3 text-white focus:outline-none focus:border-brand-gold transition-all resize-none"></textarea>
+                                <label class="block text-xs text-gray-500 uppercase tracking-widest mt-2 group-focus-within:text-brand-gold">Inquiry Details</label>
+                            </div>
+                            
+                            <button type="submit" id="submit-btn" class="group relative px-10 py-5 bg-white text-black font-bold text-xs tracking-[0.3em] uppercase overflow-hidden hover:text-white transition-colors duration-500">
+                                <span class="relative z-10">Submit Request</span>
+                                <div class="absolute inset-0 bg-brand-gold transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out z-0"></div>
+                            </button>
+                            <p id="form-feedback" class="text-green-400 text-xs tracking-widest mt-4 hidden">Request Transmitting...</p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer class="bg-black py-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-center md:text-left gap-6">
+            <div>
+                <span class="font-serif text-2xl font-bold text-white">LUXE<span class="text-brand-gold">08</span></span>
+                <p class="text-gray-600 text-xs mt-2 uppercase tracking-widest">&copy; 2026. All Rights Reserved.</p>
+            </div>
+            <div class="flex gap-8">
+                <!-- <a href="#" class="text-gray-500 hover:text-white text-xs uppercase tracking-widest transition-colors">Instagram</a>
+                <a href="#" class="text-gray-500 hover:text-white text-xs uppercase tracking-widest transition-colors">LinkedIn</a> -->
+            </div>
+        </div>
+    </footer>
+
+    <!-- 8. MODAL OVERLAY -->
+    <div id="modal" class="fixed inset-0 z-[100] hidden opacity-0 transition-opacity duration-500 bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div id="modal-content" class="bg-brand-charcoal w-full max-w-6xl max-h-[90vh] flex flex-col md:flex-row transform scale-95 transition-transform duration-500 shadow-2xl border border-white/10 overflow-hidden">
+            
+            <button id="close-modal" class="absolute top-4 right-4 z-50 text-white hover:text-brand-gold transition-colors bg-black/50 p-2 rounded-full">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+
+            <!-- Image Side -->
+            <div class="w-full md:w-1/2 h-64 md:h-auto relative group">
+                <img id="m-img" src="" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                <div class="absolute bottom-8 left-8">
+                    <span id="m-tag" class="bg-brand-gold text-black px-4 py-1 text-[10px] font-bold uppercase tracking-[0.2em]"></span>
+                    <h2 id="m-title" class="text-4xl text-white font-serif mt-4"></h2>
+                    <p id="m-loc" class="text-gray-300 font-sans text-sm tracking-wide mt-1"></p>
+                </div>
+            </div>
+
+            <!-- Content Side -->
+            <div class="w-full md:w-1/2 p-8 md:p-16 flex flex-col justify-between overflow-y-auto">
+                <div>
+                    <div class="flex justify-between items-end border-b border-white/10 pb-6 mb-8">
+                        <div>
+                            <p class="text-gray-500 text-[10px] uppercase tracking-[0.2em] mb-1">Asking Price</p>
+                            <p id="m-price" class="text-3xl text-brand-gold font-serif"></p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-gray-500 text-[10px] uppercase tracking-[0.2em] mb-1">Size</p>
+                            <p id="m-sqft" class="text-xl text-white font-serif"></p>
+                        </div>
+                    </div>
+                    
+                    <p id="m-desc" class="text-gray-400 font-light leading-loose mb-10 text-sm"></p>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="border border-white/10 p-4 text-center hover:border-brand-gold transition-colors">
+                            <p class="text-brand-gold font-serif text-lg">Clean</p>
+                            <p class="text-gray-500 text-[10px] uppercase tracking-widest">Title</p>
+                        </div>
+                        <div class="border border-white/10 p-4 text-center hover:border-brand-gold transition-colors">
+                            <p class="text-brand-gold font-serif text-lg">Prime</p>
+                            <p class="text-gray-500 text-[10px] uppercase tracking-widest">Zone</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <button id="btn-schedule" class="w-full py-4 bg-white text-black font-bold text-xs tracking-[0.25em] uppercase hover:bg-brand-gold transition-all">
+                        Schedule Private Viewing
+                    </button>
+                    <a id="btn-whatsapp" href="#" target="_blank" class="flex items-center justify-center gap-2 w-full py-4 border border-white/20 text-white font-bold text-xs tracking-[0.25em] uppercase hover:border-brand-gold hover:text-brand-gold transition-all">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        Contact Agent Direct
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // --- 0. PRELOADER LOGIC ---
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('preloader');
+                loader.style.opacity = '0';
+                loader.style.visibility = 'hidden';
+            }, 1500); // 1.5s delay for drama
+        });
+
+        // --- 1. DATA (Agent Routing Configured) ---
+        const properties = [
+            { 
+                id: 1, 
+                title: "Sunrise Villa", 
+                price: "₦125,000,000", 
+                location: "Ikoyi, Lagos", 
+                type: "House", 
+                sqft: "650 sqm", 
+                image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=1600&auto=format&fit=crop", 
+                tag: "Signature", 
+                description: "A masterpiece of modern architecture featuring a private cinema, infinity pool, and smart-home integration throughout. Located in Lagos's most prestigious enclave.",
+                agentPhone: "2348059962998" 
+            },
+            { 
+                id: 2, 
+                title: "The Heights Penthouse", 
+                price: "₦85,000,000", 
+                location: "Victoria Island, Lagos", 
+                type: "House", 
+                sqft: "320 sqm", 
+                image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1600&auto=format&fit=crop", 
+                tag: "New Listing", 
+                description: "Panoramic views of the Atlantic Ocean. This penthouse offers luxury living with concierge service, private elevator access, and a rooftop terrace.",
+                agentPhone: "2348059962998"
+            },
+            { 
+                id: 3, 
+                title: "Greenfield Estate Plot", 
+                price: "₦45,000,000", 
+                location: "Lekki Phase 2, Lagos", 
+                type: "Land", 
+                sqft: "1200 sqm", 
+                image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1600&auto=format&fit=crop", 
+                tag: "Title Verified", 
+                description: "Prime dry land ready for immediate development. C of O verified. Perfect for a luxury residential development or high-yield investment.",
+                agentPhone: "2348059962998"
+            },
+            { 
+                id: 4, 
+                title: "Banana Island Mansion", 
+                price: "₦850,000,000", 
+                location: "Banana Island, Lagos", 
+                type: "House", 
+                sqft: "2000 sqm", 
+                image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1600&auto=format&fit=crop", 
+                tag: "Ultra Luxury", 
+                description: "The pinnacle of luxury. Private jetty, gym, spa, and staff quarters. Designed for those who demand the absolute best.",
+                agentPhone: "2348059962998" 
+            },
+            { 
+                id: 5, 
+                title: "Eko Atlantic Plot", 
+                price: "₦400,000,000", 
+                location: "Eko Atlantic, Lagos", 
+                type: "Land", 
+                sqft: "1000 sqm", 
+                image: "https://images.unsplash.com/photo-1582407947304-fd86f028f716?q=80&w=1600&auto=format&fit=crop", 
+                tag: "Ocean Front", 
+                description: "Rare ocean-front land in the new financial capital of Africa. Fully serviced infrastructure with international standards.",
+                agentPhone: "2348059962998" 
+            },
+            { 
+                id: 6, 
+                title: "Guzape Hills Estate", 
+                price: "₦180,000,000", 
+                location: "Abuja, FCT", 
+                type: "House", 
+                sqft: "800 sqm", 
+                image: "https://images.unsplash.com/photo-1582407947304-fd86f028f716?q=80&w=1600&auto=format&fit=crop", 
+                tag: "Hilltop View", 
+                description: "Serene hilltop mansion with breathable architecture. 24/7 power, armed security, and diplomatic community neighbors.",
+                agentPhone: "2348059962998" 
+            }
+        ];
+
+        // --- 2. RENDER LOGIC ---
+        const grid = document.getElementById('grid-container');
+
+        function render(filter) {
+            grid.innerHTML = '';
+            const data = filter === 'All' ? properties : properties.filter(p => p.type === filter);
+            
+            data.forEach((p, i) => {
+                const div = document.createElement('div');
+                div.className = 'property-card group relative cursor-pointer overflow-hidden reveal';
+                div.style.transitionDelay = `${i * 100}ms`;
+                div.innerHTML = `
+                    <div class="h-96 w-full overflow-hidden relative">
+                        <img src="${p.image}" class="card-img w-full h-full object-cover transition-transform duration-1000 ease-out" alt="${p.title}">
+                        <div class="card-overlay absolute inset-0 bg-black/60 opacity-0 transition-opacity duration-500 flex items-center justify-center">
+                            <span class="text-white border border-white px-6 py-2 uppercase tracking-[0.2em] text-xs hover:bg-white hover:text-black transition-colors">View Details</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex justify-between items-start">
+                        <div>
+                            <h3 class="text-xl font-serif text-white group-hover:text-brand-gold transition-colors">${p.title}</h3>
+                            <p class="text-xs text-gray-500 uppercase tracking-widest mt-1">${p.location}</p>
+                        </div>
+                        <p class="text-brand-gold font-serif text-lg">${p.price}</p>
+                    </div>
+                `;
+                div.onclick = () => openModal(p.id);
+                grid.appendChild(div);
+            });
+            observe();
+        }
+
+        render('All');
+
+        // --- 3. FILTERING ---
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.onclick = () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.replace('text-brand-gold', 'text-gray-500'));
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('border-b', 'border-brand-gold'));
+                btn.classList.replace('text-gray-500', 'text-brand-gold');
+                btn.classList.add('border-b', 'border-brand-gold');
+                render(btn.dataset.filter);
+            }
+        });
+
+        // --- 4. MODAL LOGIC (VISUALS + FUNCTIONALITY) ---
+        const modal = document.getElementById('modal');
+        const modalContent = document.getElementById('modal-content');
+        
+        function openModal(id) {
+            const p = properties.find(x => x.id === id);
+            
+            // Populate
+            document.getElementById('m-img').src = p.image;
+            document.getElementById('m-tag').innerText = p.tag;
+            document.getElementById('m-title').innerText = p.title;
+            document.getElementById('m-loc').innerText = p.location;
+            document.getElementById('m-price').innerText = p.price;
+            document.getElementById('m-sqft').innerText = p.sqft;
+            document.getElementById('m-desc').innerText = p.description;
+
+            // Connect Buyer -> Agent (WhatsApp)
+            const msg = encodeURIComponent(`I am interested in the ${p.title} at ${p.location} listed for ${p.price}.`);
+            document.getElementById('btn-whatsapp').href = `https://wa.me/${p.agentPhone}?text=${msg}`;
+
+            // Schedule Viewing -> Form Logic
+            document.getElementById('btn-schedule').onclick = () => {
+                closeModal();
+                const formSection = document.getElementById('contact');
+                formSection.scrollIntoView({ behavior: 'smooth' });
+                
+                // Pre-fill message
+                setTimeout(() => {
+                    const textarea = document.getElementById('message');
+                    textarea.value = `RE: Private Viewing Request for ${p.title}.\n\nI would like to schedule a viewing for this property. Please advise on available times.`;
+                    textarea.focus();
+                }, 800);
+            };
+
+            // Show
+            modal.classList.remove('hidden');
+            // Small delay to allow display:block to apply before opacity transition
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalContent.classList.remove('scale-95');
+                modalContent.classList.add('scale-100');
+            }, 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 500);
+            document.body.style.overflow = 'auto';
+        }
+
+        document.getElementById('close-modal').onclick = closeModal;
+        modal.onclick = (e) => { if(e.target === modal) closeModal(); };
+
+        // --- 5. FORM SUBMIT (GMAIL) ---
+        const form = document.getElementById('vip-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const feedback = document.getElementById('form-feedback');
+
+        form.onsubmit = (e) => {
+            e.preventDefault();
+            
+            // Visual Feedback
+            submitBtn.querySelector('span').innerText = 'Processing...';
+            submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+            feedback.classList.remove('hidden');
+
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const msg = document.getElementById('message').value;
+
+            // Delay to simulate "Sending"
+            setTimeout(() => {
+                const subject = `VIP Inquiry: ${name}`;
+                const body = `Name: ${name}%0D%0APhone: ${phone}%0D%0AEmail: ${email}%0D%0A%0D%0ARequest Details:%0D%0A${msg}`;
+                
+                window.location.href = `mailto:ahmadlawal1209@gmail.com?subject=${subject}&body=${body}`;
+
+                // Reset UI
+                submitBtn.querySelector('span').innerText = 'Submit Request';
+                submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+                feedback.innerText = 'Redirecting to your email client...';
+                
+                setTimeout(() => {
+                    form.reset();
+                    feedback.classList.add('hidden');
+                    feedback.innerText = 'Request Transmitting...';
+                }, 3000);
+            }, 1500);
+        };
+
+        // --- 6. SCROLL OBSERVER ---
+        function observe() {
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+        observe();
+
+        // Navbar Scroll Styling
+        window.onscroll = () => {
+            const nav = document.getElementById('navbar');
+            if(window.scrollY > 50) {
+                nav.classList.add('bg-black/90', 'backdrop-blur-md', 'py-4', 'border-white/10');
+                nav.classList.remove('py-6', 'border-transparent');
+            } else {
+                nav.classList.remove('bg-black/90', 'backdrop-blur-md', 'py-4', 'border-white/10');
+                nav.classList.add('py-6', 'border-transparent');
+            }
+        };
+
+        // Mobile Menu
+        const mobileBtn = document.getElementById('mobile-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.onclick = () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+        };
+    </script>
+</body>
+</html>
